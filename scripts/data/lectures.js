@@ -15,6 +15,13 @@ export const CATEGORIES = Object.freeze([
   { id: 'genai', label: 'Gen AI 콘텐츠', labelEn: 'Generative AI Content' },
 ]);
 
+/**
+ * 누적 강의 회차 (대략값).
+ * LECTURES 는 과정(프로젝트) 단위라 같은 과정이 여러 차수 반복된 횟수가 빠져 있다.
+ * 반복 차수까지 합친 회차는 직접 집계한 값이라 여기 한 곳에서만 손으로 고친다.
+ */
+export const SESSION_COUNT_LABEL = '300+회';
+
 export const CATEGORY_IDS = Object.freeze(CATEGORIES.map((category) => category.id));
 
 export const LECTURES = Object.freeze([

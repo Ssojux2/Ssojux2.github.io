@@ -14,7 +14,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { CATEGORIES, CATEGORY_IDS, LECTURES, FEATURED_LOGOS } from '../scripts/data/lectures.js';
+import {
+  CATEGORIES,
+  CATEGORY_IDS,
+  LECTURES,
+  FEATURED_LOGOS,
+  SESSION_COUNT_LABEL,
+} from '../scripts/data/lectures.js';
 import { PRODUCTS } from '../scripts/data/products.js';
 import { LINKS, WORK_EXPERIENCE, EDUCATION, ACHIEVEMENTS } from '../scripts/data/profile.js';
 import { distinctOrgs, representativeOrgs, summarize } from '../scripts/filters.js';
@@ -123,7 +129,7 @@ describe('index.html 과 데이터 일치', () => {
   const summary = summarize(LECTURES);
 
   test('히어로 지표의 정적 fallback 숫자가 계산값과 같다', () => {
-    assert.match(html, new RegExp(`data-stat="total">${summary.total}건<`));
+    assert.ok(html.includes(`data-stat="sessions">${SESSION_COUNT_LABEL}<`));
     assert.match(html, new RegExp(`data-stat="orgs">${summary.orgCount}개<`));
     assert.match(html, new RegExp(`data-stat="years">${summary.firstYear} – 현재<`));
   });
@@ -137,8 +143,8 @@ describe('index.html 과 데이터 일치', () => {
 
   test('meta description 의 실적 숫자도 데이터와 같다', () => {
     assert.ok(
-      html.includes(`${summary.orgCount}개 기관에서 ${summary.total}건`),
-      'meta description 의 건수/기관수가 데이터와 다릅니다',
+      html.includes(`${summary.orgCount}개 기관에서 ${Number.parseInt(SESSION_COUNT_LABEL, 10)}회 이상`),
+      'meta description 의 회차/기관수가 데이터와 다릅니다',
     );
   });
 
