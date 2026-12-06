@@ -128,6 +128,13 @@ describe('index.html 과 데이터 일치', () => {
     assert.match(html, new RegExp(`data-stat="years">${summary.firstYear} – 현재<`));
   });
 
+  test('히어로 근거 문구의 기관 수 · 시작 연도가 계산값과 같다', () => {
+    assert.ok(
+      html.includes(`<strong>${summary.orgCount}개 기업 · 기관 출강</strong>, ${summary.firstYear}년부터`),
+      '히어로 근거 문구(hero__proof)의 숫자가 데이터와 다릅니다',
+    );
+  });
+
   test('meta description 의 실적 숫자도 데이터와 같다', () => {
     assert.ok(
       html.includes(`${summary.orgCount}개 기관에서 ${summary.total}건`),
