@@ -1,17 +1,21 @@
 /**
- * 페이지 진입점 — 데이터를 각 렌더 모듈에 연결하고 필터 · 테마 이벤트를 바인딩한다.
+ * 페이지 진입점 — 데이터를 각 렌더 모듈에 연결하고 필터 이벤트를 바인딩한다.
+ *
+ * import 주소의 ?v= 값은 index.html 의 main.js · CSS 버전과 같이 올린다.
+ * 배포 직후 브라우저가 예전 모듈과 새 모듈을 섞어 불러오면 export 불일치로 스크립트 전체가 멈추기 때문이다.
+ * (테마 전환은 이 모듈과 무관하게 동작하도록 index.html 의 인라인 스크립트에 있다.)
  */
 
-import { LINKS, PROFILE, YOUTUBE, WORK_EXPERIENCE, EDUCATION, ACHIEVEMENTS } from './data/profile.js';
+import { LINKS, PROFILE, YOUTUBE, WORK_EXPERIENCE, EDUCATION, ACHIEVEMENTS } from './data/profile.js?v=20261206e';
 import {
   CATEGORIES,
   LECTURES,
   FEATURED_LOGOS,
   LEARNER_COUNT_LABEL,
   SESSION_COUNT_LABEL,
-} from './data/lectures.js';
-import { ADDITIONAL_SERVICES, PRODUCTS } from './data/products.js';
-import { ALL_CATEGORY, applyFilters, countByCategory, summarize } from './filters.js';
+} from './data/lectures.js?v=20261206e';
+import { ADDITIONAL_SERVICES, PRODUCTS } from './data/products.js?v=20261206e';
+import { ALL_CATEGORY, applyFilters, countByCategory, summarize } from './filters.js?v=20261206e';
 import {
   renderCategoryChips,
   renderFilterStatus,
@@ -19,20 +23,20 @@ import {
   renderLogoStrip,
   renderStats,
   updateChipState,
-} from './render/lectures.js';
-import { renderAdditionalServices, renderProducts } from './render/products.js';
+} from './render/lectures.js?v=20261206e';
+import { renderAdditionalServices, renderProducts } from './render/products.js?v=20261206e';
 import {
   renderAchievements,
   renderEducationTimeline,
   renderProfileFacts,
   renderResearchTags,
   renderWorkTimeline,
-} from './render/about.js';
+} from './render/about.js?v=20261206e';
 import {
   renderFooterLinks,
   renderFormFallback,
   renderYoutubeCard,
-} from './render/contact.js';
+} from './render/contact.js?v=20261206e';
 
 const SEARCH_DEBOUNCE_MS = 120;
 
@@ -92,24 +96,26 @@ function initialCategoryFromUrl() {
   return isKnown ? requested : ALL_CATEGORY;
 }
 
-function bindThemeToggle() {
-  const toggle = byId('theme-toggle');
-  if (!toggle) {
+/** 구글 폼 본문(640px) + 좌우 여백. 이 폭으로 그린 iframe 을 섹션 폭에 맞춰 확대한다. */
+const FORM_BASE_WIDTH = 680;
+
+/** 강의 의뢰 폼을 섹션 가로 폭에 맞춰 동적으로 확대한다. */
+function bindFormFit() {
+  const frame = byId('request-form-frame');
+  if (!frame || typeof ResizeObserver === 'undefined') {
     return;
   }
 
-  toggle.addEventListener('click', () => {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const current = document.documentElement.dataset.theme ?? (prefersDark ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
+  frame.style.setProperty('--form-base-width', `${FORM_BASE_WIDTH}px`);
 
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* 저장이 막힌 환경에서도 이번 세션의 전환은 그대로 유지된다 */
-    }
-  });
+  const fit = (width) => {
+    const scaled = width > FORM_BASE_WIDTH;
+    frame.dataset.fit = scaled ? 'scaled' : 'fluid';
+    frame.style.setProperty('--form-scale', scaled ? String(width / FORM_BASE_WIDTH) : '1');
+  };
+
+  new ResizeObserver(([entry]) => fit(entry.contentRect.width)).observe(frame);
+  fit(frame.clientWidth);
 }
 
 function init() {
@@ -148,7 +154,7 @@ function init() {
 
   setFilterState(elements, { category: initialCategoryFromUrl() });
   bindFilterEvents(elements);
-  bindThemeToggle();
+  bindFormFit();
 }
 
 init();

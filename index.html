@@ -29,10 +29,10 @@
     <meta property="og:image:alt" content="AI 강사 소준섭 프로필 사진" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="stylesheet" href="styles/tokens.css?v=20261206b" />
-    <link rel="stylesheet" href="styles/base.css?v=20261206b" />
-    <link rel="stylesheet" href="styles/layout.css?v=20261206c" />
-    <link rel="stylesheet" href="styles/components.css?v=20261206d" />
+    <link rel="stylesheet" href="styles/tokens.css?v=20261206e" />
+    <link rel="stylesheet" href="styles/base.css?v=20261206e" />
+    <link rel="stylesheet" href="styles/layout.css?v=20261206e" />
+    <link rel="stylesheet" href="styles/components.css?v=20261206e" />
 
     <script>
       // 첫 페인트 전에 저장된 테마를 적용해 화면 깜빡임을 막는다.
@@ -316,6 +316,7 @@
 
           <div class="form-embed">
             <h3 class="visually-hidden">강의 의뢰서 양식</h3>
+            <div class="form-embed__frame" id="request-form-frame">
             <iframe
               id="request-form"
               title="강의 의뢰서 (Google Forms)"
@@ -324,6 +325,7 @@
             >
               양식을 불러올 수 없습니다.
             </iframe>
+            </div>
             <p class="form-embed__fallback" id="form-fallback"></p>
           </div>
         </div>
@@ -357,6 +359,26 @@
       </div>
     </noscript>
 
-    <script type="module" src="scripts/main.js"></script>
+    <script>
+      // 테마 전환 — 모듈 스크립트가 실패해도 동작하도록 인라인으로 둔다.
+      (function () {
+        var toggle = document.getElementById('theme-toggle');
+        if (!toggle) return;
+        toggle.addEventListener('click', function () {
+          var root = document.documentElement;
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var current = root.dataset.theme || (prefersDark ? 'dark' : 'light');
+          var next = current === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch (error) {
+            /* 저장이 막힌 환경에서도 이번 세션의 전환은 그대로 유지된다 */
+          }
+        });
+      })();
+    </script>
+
+    <script type="module" src="scripts/main.js?v=20261206e"></script>
   </body>
 </html>

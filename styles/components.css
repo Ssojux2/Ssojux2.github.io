@@ -670,25 +670,41 @@
 
 /* ---------- 강의 의뢰 ---------- */
 
-/* 폼 하나만 남긴 단일 컬럼 — 구글 폼 본문 폭(640px)에 맞춰 가운데 정렬한다 */
+/*
+ * 구글 폼 본문은 폭이 640px 로 고정이라 iframe 만 넓혀도 폼은 커지지 않는다.
+ * 그래서 iframe 을 폼 기준 폭(--form-base-width)으로 그린 뒤, 섹션 폭에 맞춰 통째로 확대한다.
+ * 배율(--form-scale)과 높이는 scripts/main.js 의 bindFormFit 이 창 크기에 따라 갱신한다.
+ */
 .form-embed {
   position: relative;
-  max-width: 720px;
-  margin-inline: auto;
   padding: var(--space-3);
   background-color: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
 
+.form-embed__frame {
+  --form-scale: 1;
+  --form-base-height: 3300px;
+  height: calc(var(--form-base-height) * var(--form-scale));
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+}
+
 .form-embed iframe {
   display: block;
   width: 100%;
-  /* 폼 전체(15문항)가 안쪽 스크롤 없이 보이도록 잡은 추정 높이. 문항을 늘리면 같이 키운다. */
-  height: 3300px;
+  height: var(--form-base-height);
   border: none;
-  border-radius: var(--radius-md);
   background-color: #ffffff;
+  transform: scale(var(--form-scale));
+  transform-origin: top left;
+}
+
+/* 폼 기준 폭보다 넓을 때만 확대한다 (좁은 화면에서는 구글 폼이 스스로 줄어든다) */
+.form-embed__frame[data-fit='scaled'] iframe {
+  width: var(--form-base-width);
 }
 
 .form-embed__fallback {
@@ -700,9 +716,10 @@
   text-align: center;
 }
 
+/* 좁은 화면에서는 문항이 여러 줄로 접혀 폼이 더 길어진다 */
 @media (max-width: 600px) {
-  .form-embed iframe {
-    height: 3700px;
+  .form-embed__frame {
+    --form-base-height: 3700px;
   }
 }
 

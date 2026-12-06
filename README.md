@@ -61,6 +61,11 @@
 `npm run assets` 를 실행하면 ASCII 파일명 + 가로 400px 로 변환됩니다.
 (원본이 없는 환경에서는 변환된 `assets/logos/*.png` 만 있으면 사이트는 정상 동작합니다.)
 
+### 배포 전 버전 값 올리기
+
+CSS 나 `scripts/` 를 고쳤다면 `index.html` 의 `?v=` 값(CSS · `main.js`)과 `scripts/main.js` import 주소의 `?v=` 값을
+같은 새 값으로 바꿉니다. 그대로 두면 방문자 브라우저가 예전 파일을 캐시해 레이아웃이 깨지거나 스크립트가 멈출 수 있습니다.
+
 ## 개발
 
 ```bash
