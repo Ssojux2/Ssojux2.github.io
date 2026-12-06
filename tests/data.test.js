@@ -138,7 +138,8 @@ describe('index.html 과 데이터 일치', () => {
 
   test('히어로 근거 문구의 기관 수 · 시작 연도가 계산값과 같다', () => {
     assert.ok(
-      html.includes(`<strong>${summary.orgCount}개 기업 · 기관 출강</strong>, ${summary.firstYear}년부터`),
+      html.includes(`${summary.firstYear}년부터 삼성전자`) &&
+        html.includes(`<strong>${summary.orgCount}개 기업 · 기관 출강</strong>`),
       '히어로 근거 문구(hero__proof)의 숫자가 데이터와 다릅니다',
     );
   });
