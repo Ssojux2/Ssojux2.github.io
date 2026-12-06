@@ -23,9 +23,9 @@ export const CATEGORIES = Object.freeze([
 export const SESSION_COUNT_LABEL = '300+회';
 
 /**
- * 누적 수강 인원 (연인원, 대략값).
+ * 누적 수강생 (대략값).
  * 회차당 수강생 50~120명 × 약 300회차 = 15,000~36,000명. 보수적으로 하한을 쓴다.
- * 같은 사람이 여러 회차를 들은 경우도 각각 세는 연인원 기준이다.
+ * 회차마다 수강생이 달라 중복 없이 합산한 값이다.
  */
 export const LEARNER_COUNT_LABEL = '15,000+명';
 

@@ -42,7 +42,7 @@
 },
 ```
 
-> 누적 강의 회차(`300+회`)와 누적 수강 인원(`15,000+명`, 회차당 50~120명 × 300회차의 하한)은 대략값이라 자동 계산되지 않습니다. `scripts/data/lectures.js` 의 `SESSION_COUNT_LABEL` · `LEARNER_COUNT_LABEL` 과 `index.html` 을 함께 고치세요.
+> 누적 강의 회차(`300+회`)와 누적 수강생(`15,000+명`, 회차당 50~120명 × 300회차의 하한)은 대략값이라 자동 계산되지 않습니다. `scripts/data/lectures.js` 의 `SESSION_COUNT_LABEL` · `LEARNER_COUNT_LABEL` 과 `index.html` 을 함께 고치세요.
 > 요약 지표와 히어로 근거 문구(`24개 기업 · 기관 출강`)는 `index.html` 에 정적으로 들어 있습니다.
 > 이력을 추가한 뒤 `npm test` 를 돌리면 두 값이 어긋났을 때 테스트가 알려줍니다.
 
