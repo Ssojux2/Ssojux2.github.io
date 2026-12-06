@@ -17,17 +17,19 @@ export const CATEGORIES = Object.freeze([
 
 /**
  * 누적 강의 회차 (대략값).
+ * 2019~2026년 8년(96개월) × 월 2~3회 = 192~288회, 중간값 약 240회. 보수적으로 200+ 로 적는다.
  * LECTURES 는 과정(프로젝트) 단위라 같은 과정이 여러 차수 반복된 횟수가 빠져 있다.
  * 반복 차수까지 합친 회차는 직접 집계한 값이라 여기 한 곳에서만 손으로 고친다.
  */
-export const SESSION_COUNT_LABEL = '300+회';
+export const SESSION_COUNT_LABEL = '200+회';
 
 /**
  * 누적 수강생 (대략값).
- * 회차당 수강생 50~120명 × 약 300회차 = 15,000~36,000명. 보수적으로 하한을 쓴다.
+ * 회차당 수강생 50~70명 × 192~288회차 = 9,600~20,160명, 중간값 약 14,400명.
+ * 회차 표기(200+)와 맞춰 200회 × 50명 = 10,000+ 로 적는다.
  * 회차마다 수강생이 달라 중복 없이 합산한 값이다.
  */
-export const LEARNER_COUNT_LABEL = '15,000+명';
+export const LEARNER_COUNT_LABEL = '10,000+명';
 
 export const CATEGORY_IDS = Object.freeze(CATEGORIES.map((category) => category.id));
 
