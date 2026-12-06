@@ -19,6 +19,7 @@ import {
   CATEGORY_IDS,
   LECTURES,
   FEATURED_LOGOS,
+  LEARNER_COUNT_LABEL,
   SESSION_COUNT_LABEL,
 } from '../scripts/data/lectures.js';
 import { PRODUCTS } from '../scripts/data/products.js';
@@ -130,6 +131,7 @@ describe('index.html 과 데이터 일치', () => {
 
   test('히어로 지표의 정적 fallback 숫자가 계산값과 같다', () => {
     assert.ok(html.includes(`data-stat="sessions">${SESSION_COUNT_LABEL}<`));
+    assert.ok(html.includes(`data-stat="learners">${LEARNER_COUNT_LABEL}<`));
     assert.match(html, new RegExp(`data-stat="orgs">${summary.orgCount}개<`));
     assert.match(html, new RegExp(`data-stat="years">${summary.firstYear} – 현재<`));
   });

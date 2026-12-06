@@ -12,9 +12,10 @@ export function renderLogoStrip(container, featuredLogos) {
   );
 }
 
-export function renderStats(container, summary, sessionCountLabel) {
+export function renderStats(container, summary, sessionCountLabel, learnerCountLabel) {
   const values = {
     sessions: sessionCountLabel,
+    learners: learnerCountLabel,
     orgs: `${summary.orgCount}개`,
     years: `${summary.firstYear} – 현재`,
   };

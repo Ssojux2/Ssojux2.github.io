@@ -3,7 +3,13 @@
  */
 
 import { LINKS, PROFILE, YOUTUBE, WORK_EXPERIENCE, EDUCATION, ACHIEVEMENTS } from './data/profile.js';
-import { CATEGORIES, LECTURES, FEATURED_LOGOS, SESSION_COUNT_LABEL } from './data/lectures.js';
+import {
+  CATEGORIES,
+  LECTURES,
+  FEATURED_LOGOS,
+  LEARNER_COUNT_LABEL,
+  SESSION_COUNT_LABEL,
+} from './data/lectures.js';
 import { ADDITIONAL_SERVICES, PRODUCTS } from './data/products.js';
 import { ALL_CATEGORY, applyFilters, countByCategory, summarize } from './filters.js';
 import {
@@ -119,7 +125,7 @@ function init() {
 
   const summary = summarize(LECTURES);
 
-  renderStats(byId('hero-stats'), summary, SESSION_COUNT_LABEL);
+  renderStats(byId('hero-stats'), summary, SESSION_COUNT_LABEL, LEARNER_COUNT_LABEL);
   renderLogoStrip(byId('logo-strip'), FEATURED_LOGOS);
   renderProducts(elements.productGrid, PRODUCTS, LECTURES);
   renderAdditionalServices(byId('product-aside'), ADDITIONAL_SERVICES);
