@@ -697,6 +697,29 @@
   background-color: #ffffff;
 }
 
+/*
+ * 어두운 테마 — 구글 폼은 다른 사이트(iframe)라 안쪽 스타일을 직접 바꿀 수 없다.
+ * 대신 폼 전체의 밝기를 뒤집고(invert) 색상을 되돌려(hue-rotate) 어두운 배경처럼 보이게 한다.
+ * 프레임 배경(#141414)은 뒤집힌 흰색과 같은 색이라 폼이 로드되기 전에도 번쩍이지 않는다.
+ */
+:root[data-theme='dark'] .form-embed__frame {
+  background-color: #141414;
+}
+
+:root[data-theme='dark'] .form-embed iframe {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .form-embed__frame {
+    background-color: #141414;
+  }
+
+  :root:not([data-theme='light']) .form-embed iframe {
+    filter: invert(0.92) hue-rotate(180deg);
+  }
+}
+
 .form-embed__fallback {
   margin-top: var(--space-3);
   padding-top: var(--space-3);
