@@ -6,16 +6,16 @@
  * (테마 전환은 이 모듈과 무관하게 동작하도록 index.html 의 인라인 스크립트에 있다.)
  */
 
-import { LINKS, PROFILE, YOUTUBE, WORK_EXPERIENCE, EDUCATION, ACHIEVEMENTS } from './data/profile.js?v=20261206e';
+import { LINKS, PROFILE, YOUTUBE, WORK_EXPERIENCE, EDUCATION, ACHIEVEMENTS } from './data/profile.js?v=20261206f';
 import {
   CATEGORIES,
   LECTURES,
   FEATURED_LOGOS,
   LEARNER_COUNT_LABEL,
   SESSION_COUNT_LABEL,
-} from './data/lectures.js?v=20261206e';
-import { ADDITIONAL_SERVICES, PRODUCTS } from './data/products.js?v=20261206e';
-import { ALL_CATEGORY, applyFilters, countByCategory, summarize } from './filters.js?v=20261206e';
+} from './data/lectures.js?v=20261206f';
+import { ADDITIONAL_SERVICES, PRODUCTS } from './data/products.js?v=20261206f';
+import { ALL_CATEGORY, applyFilters, countByCategory, summarize } from './filters.js?v=20261206f';
 import {
   renderCategoryChips,
   renderFilterStatus,
@@ -23,20 +23,20 @@ import {
   renderLogoStrip,
   renderStats,
   updateChipState,
-} from './render/lectures.js?v=20261206e';
-import { renderAdditionalServices, renderProducts } from './render/products.js?v=20261206e';
+} from './render/lectures.js?v=20261206f';
+import { renderAdditionalServices, renderProducts } from './render/products.js?v=20261206f';
 import {
   renderAchievements,
   renderEducationTimeline,
   renderProfileFacts,
   renderResearchTags,
   renderWorkTimeline,
-} from './render/about.js?v=20261206e';
+} from './render/about.js?v=20261206f';
 import {
   renderFooterLinks,
   renderFormFallback,
   renderYoutubeCard,
-} from './render/contact.js?v=20261206e';
+} from './render/contact.js?v=20261206f';
 
 const SEARCH_DEBOUNCE_MS = 120;
 
@@ -96,28 +96,6 @@ function initialCategoryFromUrl() {
   return isKnown ? requested : ALL_CATEGORY;
 }
 
-/** 구글 폼 본문(640px) + 좌우 여백. 이 폭으로 그린 iframe 을 섹션 폭에 맞춰 확대한다. */
-const FORM_BASE_WIDTH = 680;
-
-/** 강의 의뢰 폼을 섹션 가로 폭에 맞춰 동적으로 확대한다. */
-function bindFormFit() {
-  const frame = byId('request-form-frame');
-  if (!frame || typeof ResizeObserver === 'undefined') {
-    return;
-  }
-
-  frame.style.setProperty('--form-base-width', `${FORM_BASE_WIDTH}px`);
-
-  const fit = (width) => {
-    const scaled = width > FORM_BASE_WIDTH;
-    frame.dataset.fit = scaled ? 'scaled' : 'fluid';
-    frame.style.setProperty('--form-scale', scaled ? String(width / FORM_BASE_WIDTH) : '1');
-  };
-
-  new ResizeObserver(([entry]) => fit(entry.contentRect.width)).observe(frame);
-  fit(frame.clientWidth);
-}
-
 function init() {
   const elements = {
     lectureGrid: byId('lecture-grid'),
@@ -154,7 +132,6 @@ function init() {
 
   setFilterState(elements, { category: initialCategoryFromUrl() });
   bindFilterEvents(elements);
-  bindFormFit();
 }
 
 init();
