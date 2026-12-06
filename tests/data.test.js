@@ -30,8 +30,8 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const logoPath = (file) => join(REPO_ROOT, 'assets', 'logos', file);
 
 describe('강의 이력 데이터', () => {
-  test('원본 프로필의 32건이 모두 등록되어 있다', () => {
-    assert.equal(LECTURES.length, 32);
+  test('등록된 강의 이력은 33건이다 (원본 프로필 32건 + 이후 추가분)', () => {
+    assert.equal(LECTURES.length, 33);
   });
 
   test('id 가 중복되지 않는다', () => {

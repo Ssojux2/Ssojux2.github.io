@@ -35,6 +35,17 @@ export const CATEGORY_IDS = Object.freeze(CATEGORIES.map((category) => category.
 
 export const LECTURES = Object.freeze([
   {
+    id: 'nst-nais-2026-12',
+    org: '국가과학기술연구회 국가과학AI연구센터',
+    orgEn: 'NST · National Science AI Research Center (NAIS)',
+    period: '2026.12',
+    startedAt: '2026-12',
+    topic: 'AI Coding Agents (Claude Code · Codex) & SLM-based AI Agent',
+    topicKo: 'Claude Code · Codex 코딩 에이전트 활용, SLM 기반 AI Agent',
+    category: 'llm',
+    logos: ['nst.png'],
+  },
+  {
     id: 'samsung-electronics-2026-dl',
     org: '삼성전자',
     orgEn: 'Samsung Electronics',
