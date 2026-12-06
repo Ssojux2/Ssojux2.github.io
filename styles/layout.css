@@ -331,16 +331,8 @@
   align-items: start;
 }
 
-.request-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: var(--space-6);
-  align-items: start;
-}
-
 @media (max-width: 900px) {
-  .about-grid,
-  .request-grid {
+  .about-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }

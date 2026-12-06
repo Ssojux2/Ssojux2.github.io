@@ -29,10 +29,8 @@ import {
   renderWorkTimeline,
 } from './render/about.js';
 import {
-  renderContactLine,
   renderFooterLinks,
   renderFormFallback,
-  renderRequestActions,
   renderYoutubeCard,
 } from './render/contact.js';
 
@@ -145,8 +143,6 @@ function init() {
   renderProfileFacts(byId('profile-facts'), PROFILE);
 
   renderYoutubeCard(byId('youtube-card'), YOUTUBE, LINKS);
-  renderRequestActions(byId('request-actions'), LINKS);
-  renderContactLine(byId('contact-line'), LINKS);
   renderFormFallback(byId('form-fallback'), LINKS);
   renderFooterLinks(byId('footer-links'), LINKS);
 

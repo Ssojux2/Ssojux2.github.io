@@ -10,10 +10,10 @@ export const SITE_URL = 'https://ssojux2.github.io';
 /** 공개 페이지에 노출하는 링크. 개인 메일·휴대폰 번호는 의도적으로 포함하지 않는다. */
 export const LINKS = Object.freeze({
   /** 강의 의뢰 폼 단축 링크 (버튼용). 목적지는 아래 lectureFormEmbed 와 동일한 구글 폼. */
-  lectureForm: 'https://tr.ee/2WtIcPC3Wo',
+  lectureForm: 'https://forms.gle/DAAe8FuJM1twPyScA',
   /** iframe 임베드용 원본 폼 URL. 단축 링크는 iframe 을 허용하지 않는다. */
   lectureFormEmbed:
-    'https://docs.google.com/forms/d/e/1FAIpQLSe7pymclR5YvR4Z4_-fKkDklKcRe46leQlPZfLSGrpkjaxuwQ/viewform?embedded=true',
+    'https://docs.google.com/forms/d/e/1FAIpQLSfecB1NjofDrMj9wEsyims9vTJ6SKMrBGDMPZESoFbF4iPUFw/viewform?embedded=true',
   youtube: 'https://www.youtube.com/@data_chopsticks',
   youtubeSubscribe: 'https://www.youtube.com/@data_chopsticks?sub_confirmation=1',
   linktree: 'https://linktr.ee/ssojubro',
