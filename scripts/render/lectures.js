@@ -84,7 +84,6 @@ function lectureCard(lecture, categories) {
         class: 'badge badge--category',
         text: categoryLabel(categories, lecture.category),
       }),
-      lecture.ongoing === true && el('span', { class: 'badge badge--ongoing', text: '진행 중' }),
     ]),
   ]);
 }
