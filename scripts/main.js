@@ -6,16 +6,16 @@
  * (테마 전환은 이 모듈과 무관하게 동작하도록 index.html 의 인라인 스크립트에 있다.)
  */
 
-import { LINKS, PROFILE, YOUTUBE, WORK_EXPERIENCE, EDUCATION, ACHIEVEMENTS } from './data/profile.js?v=20261206g';
+import { LINKS, PROFILE, YOUTUBE, WORK_EXPERIENCE, EDUCATION, ACHIEVEMENTS } from './data/profile.js?v=20261215a';
 import {
   CATEGORIES,
   LECTURES,
   FEATURED_LOGOS,
   LEARNER_COUNT_LABEL,
   SESSION_COUNT_LABEL,
-} from './data/lectures.js?v=20261206g';
-import { ADDITIONAL_SERVICES, PRODUCTS } from './data/products.js?v=20261206g';
-import { ALL_CATEGORY, applyFilters, countByCategory, summarize } from './filters.js?v=20261206g';
+} from './data/lectures.js?v=20261215a';
+import { ADDITIONAL_SERVICES, PRODUCTS } from './data/products.js?v=20261215a';
+import { ALL_CATEGORY, applyFilters, countByCategory, summarize } from './filters.js?v=20261215a';
 import {
   renderCategoryChips,
   renderFilterStatus,
@@ -23,20 +23,20 @@ import {
   renderLogoStrip,
   renderStats,
   updateChipState,
-} from './render/lectures.js?v=20261206g';
-import { renderAdditionalServices, renderProducts } from './render/products.js?v=20261206g';
+} from './render/lectures.js?v=20261215a';
+import { renderAdditionalServices, renderProducts } from './render/products.js?v=20261215a';
 import {
   renderAchievements,
   renderEducationTimeline,
   renderProfileFacts,
   renderResearchTags,
   renderWorkTimeline,
-} from './render/about.js?v=20261206g';
+} from './render/about.js?v=20261215a';
 import {
   renderFooterLinks,
   renderFormFallback,
   renderYoutubeCard,
-} from './render/contact.js?v=20261206g';
+} from './render/contact.js?v=20261215a';
 
 const SEARCH_DEBOUNCE_MS = 120;
 
