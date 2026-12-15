@@ -19,7 +19,6 @@ export function renderWorkTimeline(container, experiences) {
       el('li', { class: 'timeline__item' }, [
         el('p', { class: 'timeline__period' }, [
           job.period,
-          job.ongoing === true && el('span', { class: 'badge badge--ongoing', text: '진행 중' }),
         ]),
         el('h4', { class: 'timeline__role' }, [
           job.role,
